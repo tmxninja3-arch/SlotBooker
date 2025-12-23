@@ -186,7 +186,7 @@ body {
 /* ===== CALENDAR TOOLBAR (TOP WHITE CARD) ===== */
 .calendar-header {
     background: var(--white);
-    border-radius: 10px;
+    border-radius: 10px 10px 0 0;
     padding: 12px 18px;
     margin-bottom: 0;
     display: flex;
@@ -276,12 +276,12 @@ body {
 /* ===== DOCTOR DISPLAY ROW ===== */
 .doctor-display {
     text-align: center;
-    margin: 10px 0 0;
+    margin: 0;
     padding: 8px 0;
     color: var(--primary-color);
     font-weight: 600;
     background: var(--white);
-    border-radius: 0 0 10px 10px;
+    border-radius: 0;
     border-top: 1px solid var(--border-color);
 }
 
@@ -305,11 +305,22 @@ body {
     text-align: center;
     font-weight: 600;
     font-size: 12px;
-    text-transform: uppercase;
     color: #4b5563;
 }
 
-.day-header.friday {
+/* full / short labels for responsive switch */
+.day-header .day-full {
+    display: inline;
+    text-transform: uppercase;
+}
+
+.day-header .day-short {
+    display: none;
+    text-transform: none;
+}
+
+.day-header.friday .day-full,
+.day-header.friday .day-short {
     color: #2563eb;
 }
 
@@ -674,6 +685,14 @@ body {
         width: 95%;
         max-height: 95vh;
     }
+
+    /* On mobile: use short day names */
+    .day-header .day-full {
+        display: none;
+    }
+    .day-header .day-short {
+        display: inline;
+    }
 }
 
 /* Small phones */
@@ -691,11 +710,6 @@ body {
     .appointment-item {
         font-size: 10px;
         padding: 2px 4px;
-    }
-
-    .calendar-header button,
-    .calendar-header select {
-        width: auto;
     }
 
     .modal-header {

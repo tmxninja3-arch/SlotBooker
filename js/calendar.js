@@ -29,10 +29,11 @@ function renderCalendar() {
 
     grid.innerHTML = "";
 
-    // Add day headers
+    // ----- Day headers (with full + short labels) -----
     const daysHeader = document.createElement("div");
     daysHeader.className = "calendar-days";
-    const dayNames = [
+
+    const dayNamesFull = [
         "SUNDAY",
         "MONDAY",
         "TUESDAY",
@@ -41,15 +42,28 @@ function renderCalendar() {
         "FRIDAY",
         "SATURDAY"
     ];
-    dayNames.forEach((day, index) => {
+    const dayNamesShort = [
+        "Sun",
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+    ];
+
+    dayNamesFull.forEach((day, index) => {
         const dayHeader = document.createElement("div");
         dayHeader.className = "day-header" + (index === 5 ? " friday" : "");
-        dayHeader.textContent = day;
+        dayHeader.innerHTML = `
+            <span class="day-full">${day}</span>
+            <span class="day-short">${dayNamesShort[index]}</span>
+        `;
         daysHeader.appendChild(dayHeader);
     });
     grid.appendChild(daysHeader);
 
-    // Add dates
+    // ----- Dates -----
     const datesContainer = document.createElement("div");
     datesContainer.className = "calendar-dates";
 
