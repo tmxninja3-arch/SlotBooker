@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAPMINDS - Appointment Scheduler</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <img src="assets/Frame 1116606875-3.png" alt="CAPMINDS" class="logo-icon">
+            <span class="logo-text">CAPMINDS</span>
+        </div>
+
+        <!-- Center button in header like design -->
+        <button class="btn-primary header-book-btn" id="bookAppointmentBtn">
+            + Book Appointment
+        </button>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <button class="toggle-btn" id="toggleSidebar">☰</button>
+        <nav class="nav-menu">
+            <a href="#calendar" class="nav-item active" data-page="calendar">
+                <span class="icon">📅</span>
+                <span class="text">Calendar</span>
+            </a>
+            <a href="#dashboard" class="nav-item" data-page="dashboard">
+                <span class="icon">📊</span>
+                <span class="text">Dashboard</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- CALENDAR PAGE -->
+        <section id="calendarPage" class="page active">
+            <!-- White toolbar card like screenshot -->
+            <div class="calendar-header">
+                <div class="calendar-controls">
+                    <button id="prevMonth" class="cal-icon-btn">‹</button>
+
+                    <div class="current-date">
+                        <span class="date-icon">📅</span>
+                        <span id="currentMonth">January 18, 2023</span>
+                    </div>
+
+                    <button id="nextMonth" class="cal-icon-btn">›</button>
+
+                    <button id="todayBtn" class="cal-chip-btn">Today</button>
+
+                    <div class="cal-select-wrapper">
+                        <select id="viewMode">
+                            <option value="month">Month</option>
+                        </select>
+                        <span class="chevron">▾</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor name centered row -->
+            <div class="doctor-display">
+                <h3 id="selectedDoctor">James Marry</h3>
+            </div>
+
+            <!-- Calendar grid -->
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Filled by JS -->
+            </div>
+        </section>
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboardPage" class="page">
+            <h2>Practice Dashboard</h2>
+
+            <!-- Search and filter controls -->
+            <div class="dashboard-controls">
+                <input type="text" id="searchPatient" placeholder="🔍 Patient Search" />
+                <input type="text" id="searchDoctor" placeholder="🔍 Doctor Search" />
+                <input type="date" id="filterDateFrom" />
+                <span>—</span>
+                <input type="date" id="filterDateTo" />
+                <button class="btn-primary" id="updateFilter">Update</button>
+            </div>
+
+            <!-- Appointments table -->
+            <div class="appointments-section">
+                <h3>Appointment Details</h3>
+                <table class="appointments-table">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Hospital</th>
+                            <th>Specialty</th>
+                            <th>Select Date</th>
+                            <th>Select Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsTableBody">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: Schedule Appointment -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule Appointment</h2>
+                <button class="close-btn" id="closeModal">×</button>
+            </div>
+            <form id="appointmentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <span class="icon">👥</span>
+                            <select id="patientName" required>
+                                <option value="" disabled selected hidden>Patient Name</option>
+                                <!-- options added by JS -->
+                            </select>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="icon">👨‍⚕️</span>
+                            <select id="doctorName" required>
+                                <option value="" disabled selected hidden>Doctor Name</option>
+                                <!-- options added by JS -->
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <span class="icon">📍</span>
+                            <select id="hospitalName" required>
+                                <option value="" disabled selected hidden>Hospital Name</option>
+                                <!-- options added by JS -->
+                            </select>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="icon">🩺</span>
+                            <select id="specialty" required>
+                                <option value="" disabled selected hidden>Specialty</option>
+                                <!-- options added by JS -->
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <span class="icon">📅</span>
+                            <input type="date" id="selectDate" required />
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="icon">🕐</span>
+                            <input type="time" id="selectTime" required />
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="reason">Reason</label>
+                    <textarea id="reason" rows="3"></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="saveAppointmentBtn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/app.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/appointments.js"></script>
+    <script src="js/modal.js"></script>
+</body>
+</html>
