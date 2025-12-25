@@ -21,7 +21,7 @@
         </button>
     </header>
 
-    <!-- SIDEBAR -->
+    <!-- SIDEBAR (desktop / tablet) -->
     <aside class="sidebar" id="sidebar">
         <button class="toggle-btn" id="toggleSidebar">☰</button>
         <nav class="nav-menu">
@@ -40,76 +40,92 @@
     <main class="main-content">
         <!-- CALENDAR PAGE -->
         <section id="calendarPage" class="page active">
-            <!-- White toolbar card like screenshot -->
-            <div class="calendar-header">
-                <div class="calendar-controls">
-                    <button id="prevMonth" class="cal-icon-btn">‹</button>
+            <div class="page-card">
+                <!-- Toolbar card -->
+                <div class="calendar-header">
+                    <div class="calendar-controls">
+                        <button id="prevMonth" class="cal-icon-btn">‹</button>
 
-                    <div class="current-date">
-                        <span class="date-icon">📅</span>
-                        <span id="currentMonth">January 18, 2023</span>
-                    </div>
+                        <div class="current-date">
+                            <span class="date-icon">📅</span>
+                            <span id="currentMonth">January 18, 2023</span>
+                        </div>
 
-                    <button id="nextMonth" class="cal-icon-btn">›</button>
+                        <button id="nextMonth" class="cal-icon-btn">›</button>
 
-                    <button id="todayBtn" class="cal-chip-btn">Today</button>
+                        <button id="todayBtn" class="cal-chip-btn">Today</button>
 
-                    <div class="cal-select-wrapper">
-                        <select id="viewMode">
-                            <option value="month">Month</option>
-                        </select>
-                        <span class="chevron">▾</span>
+                        <div class="cal-select-wrapper">
+                            <select id="viewMode">
+                                <option value="month">Month</option>
+                            </select>
+                            <span class="chevron">▾</span>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Doctor name centered row -->
-            <div class="doctor-display">
-                <h3 id="selectedDoctor">James Marry</h3>
-            </div>
+                <!-- Doctor name centered row -->
+                <div class="doctor-display">
+                    <h3 id="selectedDoctor">James Marry</h3>
+                </div>
 
-            <!-- Calendar grid -->
-            <div class="calendar-grid" id="calendarGrid">
-                <!-- Filled by JS -->
+                <!-- Calendar grid -->
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Filled by JS -->
+                </div>
             </div>
         </section>
 
         <!-- DASHBOARD PAGE -->
         <section id="dashboardPage" class="page">
-            <h2>Practice Dashboard</h2>
+            <div class="page-card">
+                <h2 class="page-title">Practice Dashboard</h2>
 
-            <!-- Search and filter controls -->
-            <div class="dashboard-controls">
-                <input type="text" id="searchPatient" placeholder="🔍 Patient Search" />
-                <input type="text" id="searchDoctor" placeholder="🔍 Doctor Search" />
-                <input type="date" id="filterDateFrom" />
-                <span>—</span>
-                <input type="date" id="filterDateTo" />
-                <button class="btn-primary" id="updateFilter">Update</button>
-            </div>
+                <!-- Search and filter controls -->
+                <div class="dashboard-controls">
+                    <input type="text" id="searchPatient" placeholder="🔍 Patient Search" />
+                    <input type="text" id="searchDoctor" placeholder="🔍 Doctor Search" />
+                    <input type="date" id="filterDateFrom" />
+                    <span>—</span>
+                    <input type="date" id="filterDateTo" />
+                    <button class="btn-primary" id="updateFilter">Update</button>
+                </div>
 
-            <!-- Appointments table -->
-            <div class="appointments-section">
-                <h3>Appointment Details</h3>
-                <table class="appointments-table">
-                    <thead>
-                        <tr>
-                            <th>Patient</th>
-                            <th>Doctor</th>
-                            <th>Hospital</th>
-                            <th>Specialty</th>
-                            <th>Select Date</th>
-                            <th>Select Time</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="appointmentsTableBody">
-                        <!-- Filled by JS -->
-                    </tbody>
-                </table>
+                <!-- Appointments table -->
+                <div class="appointments-section">
+                    <h3>Appointment Details</h3>
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Hospital</th>
+                                <th>Specialty</th>
+                                <th>Select Date</th>
+                                <th>Select Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTableBody">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
     </main>
+
+    <!-- BOTTOM NAVIGATION (mobile) -->
+    <nav class="bottom-nav">
+        <button class="bottom-nav-item active" data-page="calendar">
+            <span class="icon">📅</span>
+            <span class="label">Calendar</span>
+        </button>
+        <button class="bottom-nav-item" data-page="dashboard">
+            <span class="icon">📊</span>
+            <span class="label">Dashboard</span>
+        </button>
+    </nav>
 
     <!-- MODAL: Schedule Appointment -->
     <div class="modal" id="appointmentModal">

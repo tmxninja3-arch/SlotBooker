@@ -35,12 +35,14 @@ function saveAppointmentsToStorage() {
 
 // Initialize all event listeners
 function initializeEventListeners() {
-    // Navigation
-    document.querySelectorAll(".nav-item").forEach((item) => {
-        item.addEventListener("click", handleNavigation);
-    });
+    // Navigation (sidebar links + bottom nav buttons)
+    document
+        .querySelectorAll(".nav-item, .bottom-nav-item")
+        .forEach((item) => {
+            item.addEventListener("click", handleNavigation);
+        });
 
-    // Sidebar toggle
+    // Sidebar toggle (desktop only)
     document
         .getElementById("toggleSidebar")
         ?.addEventListener("click", toggleSidebar);
@@ -58,7 +60,7 @@ function initializeEventListeners() {
         .getElementById("cancelBtn")
         ?.addEventListener("click", closeModal);
 
-    // Form submission
+    // Form submission (handled in appointments.js)
     document
         .getElementById("appointmentForm")
         ?.addEventListener("submit", handleFormSubmit);
@@ -93,16 +95,24 @@ function initializeEventListeners() {
         });
 }
 
-// Handle navigation between pages
+// Handle navigation between pages (sidebar + bottom nav)
 function handleNavigation(e) {
-    e.preventDefault();
+    if (e && typeof e.preventDefault === "function") {
+        e.preventDefault();
+    }
     const page = e.currentTarget.dataset.page;
+    if (!page) return;
 
-    // Update active state
-    document.querySelectorAll(".nav-item").forEach((item) => {
-        item.classList.remove("active");
-    });
-    e.currentTarget.classList.add("active");
+    // Update active state on both sidebar and bottom nav
+    document
+        .querySelectorAll(".nav-item, .bottom-nav-item")
+        .forEach((item) => item.classList.remove("active"));
+
+    document
+        .querySelectorAll(
+            `.nav-item[data-page="${page}"], .bottom-nav-item[data-page="${page}"]`
+        )
+        .forEach((item) => item.classList.add("active"));
 
     // Show selected page
     document.querySelectorAll(".page").forEach((p) => {
@@ -110,26 +120,22 @@ function handleNavigation(e) {
     });
 
     if (page === "calendar") {
-        document.getElementById("calendarPage").classList.add("active");
+        document.getElementById("calendarPage")?.classList.add("active");
         renderCalendar();
     } else if (page === "dashboard") {
-        document.getElementById("dashboardPage").classList.add("active");
+        document.getElementById("dashboardPage")?.classList.add("active");
         renderDashboard();
     }
 
     AppState.currentView = page;
 }
 
-// Toggle sidebar (desktop vs mobile)
+// Toggle sidebar (desktop)
 function toggleSidebar() {
     const sidebar = document.getElementById("sidebar");
     if (!sidebar) return;
 
-    if (window.innerWidth <= 768) {
-        sidebar.classList.toggle("mobile-open");
-    } else {
-        sidebar.classList.toggle("collapsed");
-    }
+    sidebar.classList.toggle("collapsed");
 }
 
 // Populate dropdown options
